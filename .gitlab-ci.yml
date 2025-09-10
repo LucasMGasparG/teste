@@ -1,0 +1,43 @@
+image: node:22-alpine
+
+stages: [setup, quality, build]
+
+cache:
+  key: "$CI_COMMIT_REF_NAME"
+  paths:
+    - node_modules/
+    - .next/cache/
+  policy: pull-push
+
+# Common Pipeline #
+########################
+
+install:
+  stage: setup
+  only: [main, stage, merge_request]
+  script:
+    - yarn install
+  artifacts:
+    paths:
+      - node_modules/
+    expire_in: 1h
+
+eslint:
+  stage: quality
+  only: [main, stage, merge_request]
+  needs:
+    - install
+  dependencies:
+    - install 
+  script:
+    - yarn lint
+
+build:
+  stage: build
+  only: [main, stage, merge_request]
+  needs:
+    - install
+  dependencies:
+    - install 
+  script:
+    - yarn tsc --noEmit

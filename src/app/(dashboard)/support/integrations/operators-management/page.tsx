@@ -1,0 +1,54 @@
+import { BasePage } from '@/app/(dashboard)/_components/base-page';
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '@/components/ui/breadcrumb';
+
+import { OperatorsManagementTable } from './_components/Table';
+
+export const metadata = {
+  title: 'Operators Management | Chat2Desk Brasil',
+};
+
+export default function Page() {
+  return (
+    <BasePage.Root>
+      <BasePage.Header>
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbPage>Suporte</BreadcrumbPage>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Integrações</BreadcrumbPage>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/support/integrations/operators-management">
+                Operators Management
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+
+        <BasePage.HeaderTitle>Gerenciar as empresas</BasePage.HeaderTitle>
+
+        <BasePage.HeaderDescription>
+          Aqui você pode gerenciar as empresas (somente Pharmapele) que estão
+          integradas no nosso serviço de métricas. Esse serviço é responsável
+          por monitorar e coletar as informações dos chats das empresas e gerar
+          métricas
+        </BasePage.HeaderDescription>
+      </BasePage.Header>
+
+      <BasePage.Main>
+        <OperatorsManagementTable />
+      </BasePage.Main>
+    </BasePage.Root>
+  );
+}
